@@ -38,7 +38,12 @@ const OG_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  icons: { icon: "/fevicon.ico" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/fevicon.ico" },
+    ],
+  },
   title: "Mangalam Kumar — Full-Stack Software Engineer · Senior Associate",
   description:
     "Full-Stack Software Engineer and Senior Associate at Kalvium. Architected Ferry to scale interview operations across ~7,500 candidates, and builds distributed web platforms and multi-agent AI pipelines.",
@@ -64,8 +69,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        {/* Apply the saved (or OS-preferred) theme before first paint to avoid a flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme"),ok=["violet","midnight","terminal","sunset","ocean"];if(ok.indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"violet";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="font-sans bg-paper text-ink min-h-screen overflow-x-clip antialiased">
         <a
           href="#work"

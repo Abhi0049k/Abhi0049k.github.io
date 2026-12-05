@@ -5,9 +5,9 @@ import { PIPELINE_NODES } from "@/lib/content";
 
 const NODE_COLORS: Record<string, string> = {
   violet: "bg-violet border-violet text-paper",
-  coral: "bg-coral border-coral text-ink",
+  coral: "bg-coral border-coral text-on-accent",
   sun: "bg-paper text-ink border-sun",
-  lime: "bg-lime text-ink border-lime",
+  lime: "bg-lime text-on-accent border-lime",
 };
 
 const LABEL_COLORS: Record<string, string> = {
@@ -22,17 +22,25 @@ export default function Pipeline() {
   const [activeDots, setActiveDots] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLineActive(true);
+      const allActive: Record<string, boolean> = {};
+      PIPELINE_NODES.forEach((node) => {
+        allActive[node.id] = true;
+      });
+      setActiveDots(allActive);
+      return;
+    }
+
     const lineTimer = setTimeout(() => {
       setLineActive(true);
-    }, 300);
+    }, 200);
 
-    const dotTimers: NodeJS.Timeout[] = [];
-    PIPELINE_NODES.forEach((node) => {
-      const timer = setTimeout(() => {
+    const dotTimers = PIPELINE_NODES.map((node) =>
+      setTimeout(() => {
         setActiveDots((prev) => ({ ...prev, [node.id]: true }));
-      }, 300 + node.delayMs);
-      dotTimers.push(timer);
-    });
+      }, 200 + node.delayMs)
+    );
 
     return () => {
       clearTimeout(lineTimer);
@@ -55,25 +63,33 @@ export default function Pipeline() {
 
         <div className="relative z-20 flex flex-col sm:grid sm:grid-cols-4 gap-5 sm:gap-6">
           {PIPELINE_NODES.map((node) => {
-            const isDotActive = activeDots[node.id];
-            const isLast = node.id === PIPELINE_NODES[PIPELINE_NODES.length - 1].id;
+            const isActive = Boolean(activeDots[node.id]);
             const dotStyles = NODE_COLORS[node.colorType] || "";
             const labelStyles = LABEL_COLORS[node.colorType] || "text-ink";
 
             return (
-              <div key={node.id} className="flex flex-row sm:flex-col items-start gap-4 sm:gap-0 group">
+              <div
+                key={node.id}
+                className="flex flex-row sm:flex-col items-start gap-4 sm:gap-0 group"
+              >
                 <div
-                  className={`w-11 h-11 sm:w-[44px] sm:h-[44px] rounded-[3px] flex items-center justify-center font-mono font-semibold text-sm mb-0 sm:mb-5 shrink-0 border-2 shadow-hard transition-all duration-400 ${dotStyles} ${
-                    isActiveOrFinal(isDotActive, isLast)
-                      ? "opacity-100 scale-100"
-                      : "opacity-100 scale-100 sm:opacity-40 sm:scale-90"
+                  className={`w-11 h-11 sm:w-[44px] sm:h-[44px] rounded-[3px] flex items-center justify-center font-mono font-semibold text-sm mb-0 sm:mb-5 shrink-0 border-2 transition-all duration-500 ${
+                    isActive
+                      ? `${dotStyles} shadow-hard opacity-100 scale-100`
+                      : "bg-paper border-ink/20 text-ink/40 shadow-none opacity-50 scale-90"
                   }`}
-                  style={{ transitionTimingFunction: "cubic-bezier(0.16,1,0.3,1)" }}
+                  style={{
+                    transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  }}
                 >
                   {node.num}
                 </div>
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <span className={`font-mono font-semibold text-xs sm:text-[13px] uppercase tracking-[0.06em] ${labelStyles}`}>
+                  <span
+                    className={`font-mono font-semibold text-xs sm:text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 ${
+                      isActive ? labelStyles : "text-ink/45"
+                    }`}
+                  >
                     {node.label}
                   </span>
                   <p className="font-sans text-xs sm:text-sm leading-relaxed text-ink/70 break-words">
@@ -87,8 +103,4 @@ export default function Pipeline() {
       </div>
     </div>
   );
-}
-
-function isActiveOrFinal(isDotActive: boolean, isLast: boolean) {
-  return isDotActive || isLast;
 }

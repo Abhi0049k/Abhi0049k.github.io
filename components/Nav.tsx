@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/content";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,7 +74,7 @@ export default function Nav() {
   return (
     <header
       className={`sticky top-0 left-0 right-0 z-50 bg-paper/95 backdrop-blur-md border-b border-ink/10 pt-[env(safe-area-inset-top,0px)] transition-shadow duration-200 ${
-        scrolled ? "shadow-sm" : ""
+        scrolled ? "shadow-[0_6px_24px_-12px_rgb(var(--c-ink)/0.25)]" : ""
       }`}
     >
       <div className="w-full max-w-maxw mx-auto h-16 sm:h-[72px] px-4 xs:px-[18px] sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -117,6 +118,8 @@ export default function Nav() {
           >
             Get in touch
           </Link>
+
+          <ThemeSwitcher />
 
           <button
             type="button"

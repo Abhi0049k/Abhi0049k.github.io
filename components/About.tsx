@@ -59,18 +59,18 @@ export default function About() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-ink text-paper rounded-[4px] p-6 sm:p-8 border-l-4 border-lime shadow-hard-violet max-w-full overflow-hidden">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-paper/10">
+            <div className="bg-panel text-on-panel rounded-[4px] p-6 sm:p-8 border-l-4 border-lime shadow-hard-violet max-w-full overflow-hidden">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-on-panel/10">
                 <span className="font-mono font-semibold text-xs uppercase tracking-[0.08em] text-lime">
                   Experience · Timeline
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-paper/60">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-on-panel/60">
                   <span className="w-2 h-2 rounded-full bg-lime" />
                   2+ yrs
                 </span>
               </div>
 
-              <div className="flex flex-col gap-8 relative ml-2 pl-6 border-l border-paper/15">
+              <div className="flex flex-col gap-8 relative ml-2 pl-6 border-l border-on-panel/15">
                 {EXPERIENCE_DATA.map((exp, idx) => (
                   <div
                     key={`${exp.org}-${exp.period}`}
@@ -78,19 +78,19 @@ export default function About() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[31px] top-2 w-2.5 h-2.5 rounded-full border-2 border-ink ${
-                        idx === 0 ? "bg-lime" : "bg-paper/60"
+                      className={`absolute -left-[31px] top-2 w-2.5 h-2.5 rounded-full border-2 border-panel ${
+                        idx === 0 ? "bg-lime" : "bg-on-panel/60"
                       }`}
                     />
                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                      <h3 className="font-display font-bold text-lg sm:text-xl tracking-display text-paper break-words">
+                      <h3 className="font-display font-bold text-lg sm:text-xl tracking-display text-on-panel break-words">
                         {exp.role}
                       </h3>
                       <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-lime shrink-0">
                         {exp.period}
                       </span>
                     </div>
-                    <div className="font-mono font-medium text-xs text-paper/60 mb-3">
+                    <div className="font-mono font-medium text-xs text-on-panel/60 mb-3">
                       {exp.org} · {exp.location}
                     </div>
                     <ul className="list-none flex flex-col gap-2">
@@ -99,7 +99,7 @@ export default function About() {
                           <span className="font-mono font-semibold text-[11px] text-coral pt-0.5 shrink-0 select-none">
                             →
                           </span>
-                          <span className="font-sans text-xs sm:text-sm leading-relaxed text-paper/85 min-w-0 break-words">
+                          <span className="font-sans text-xs sm:text-sm leading-relaxed text-on-panel/85 min-w-0 break-words">
                             {bullet}
                           </span>
                         </li>

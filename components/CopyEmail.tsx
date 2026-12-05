@@ -38,10 +38,10 @@ export default function CopyEmail({ email }: CopyEmailProps) {
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className="mt-5 inline-flex items-center justify-center gap-2.5 font-mono text-xs text-paper/65 hover:text-lime transition-colors min-h-[44px] px-3 tracking-[0.04em]"
+      className="mt-5 inline-flex items-center justify-center gap-2.5 font-mono text-xs text-on-panel/65 hover:text-lime transition-colors min-h-[44px] px-3 tracking-[0.04em]"
     >
       <span>{email}</span>
-      <span className="border border-paper/25 rounded-[2px] px-2 py-0.5 text-[11px] uppercase tracking-[0.06em]">
+      <span className="border border-on-panel/25 rounded-[2px] px-2 py-0.5 text-[11px] uppercase tracking-[0.06em]">
         {copied ? "Copied ✓" : "Copy"}
       </span>
     </button>

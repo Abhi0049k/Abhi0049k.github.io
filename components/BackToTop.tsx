@@ -26,7 +26,7 @@ export default function BackToTop() {
       onClick={scrollToTop}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
-      className={`fixed right-4 sm:right-6 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 w-11 h-11 rounded-[3px] bg-ink text-paper shadow-hard-violet border border-paper/15 inline-flex items-center justify-center hover:bg-coral hover:text-ink transition-all duration-200 ${
+      className={`fixed right-4 sm:right-6 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 w-11 h-11 rounded-[3px] bg-ink text-paper shadow-hard-violet border border-paper/15 inline-flex items-center justify-center hover:bg-coral hover:text-on-accent transition-all duration-200 ${
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-3 pointer-events-none"

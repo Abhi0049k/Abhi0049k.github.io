@@ -14,11 +14,11 @@ const CATEGORY_STYLES: Record<
   },
   lime: {
     dot: "bg-lime border border-ink/20",
-    pill: "text-ink border-ink/25 hover:bg-ink hover:text-lime hover:border-ink",
+    pill: "text-ink border-ink/25 hover:bg-panel hover:text-lime hover:border-panel",
   },
   sun: {
     dot: "bg-sun",
-    pill: "text-ink border-accent-amber/40 hover:bg-ink hover:text-sun hover:border-ink",
+    pill: "text-ink border-accent-amber/40 hover:bg-panel hover:text-sun hover:border-panel",
   },
 };
 

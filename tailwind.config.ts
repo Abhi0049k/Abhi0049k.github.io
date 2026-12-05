@@ -17,17 +17,20 @@ const config: Config = {
     },
     extend: {
       colors: {
-        ink: "#15111F",
-        paper: "#FAF8FF",
-        "paper-dim": "#F0ECFA",
-        violet: "#5B2EFF",
-        coral: "#FF5A3C",
-        lime: "#C6FF4D",
-        sun: "#FFC93C",
-        line: "rgba(21, 17, 31, 0.12)",
-        "accent-violet": "#B79CFF",
-        "accent-green": "#3FA37A",
-        "accent-amber": "#C79A00",
+        ink: "rgb(var(--c-ink) / <alpha-value>)",
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        "paper-dim": "rgb(var(--c-paper-dim) / <alpha-value>)",
+        violet: "rgb(var(--c-violet) / <alpha-value>)",
+        coral: "rgb(var(--c-coral) / <alpha-value>)",
+        lime: "rgb(var(--c-lime) / <alpha-value>)",
+        sun: "rgb(var(--c-sun) / <alpha-value>)",
+        line: "rgb(var(--c-ink) / 0.12)",
+        "accent-violet": "rgb(var(--c-accent-violet) / <alpha-value>)",
+        "accent-green": "rgb(var(--c-accent-green) / <alpha-value>)",
+        "accent-amber": "rgb(var(--c-accent-amber) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
+        "on-panel": "rgb(var(--c-on-panel) / <alpha-value>)",
+        "on-accent": "rgb(var(--c-on-accent) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-space-grotesk)", "sans-serif"],
@@ -35,10 +38,10 @@ const config: Config = {
         mono: ["var(--font-ibm-plex-mono)", "monospace"],
       },
       boxShadow: {
-        hard: "4px 4px 0px #15111F",
-        "hard-lg": "6px 6px 0px #15111F",
-        "hard-paper": "4px 4px 0px #FAF8FF",
-        "hard-violet": "4px 4px 0px #5B2EFF",
+        hard: "4px 4px 0px rgb(var(--c-ink))",
+        "hard-lg": "6px 6px 0px rgb(var(--c-ink))",
+        "hard-paper": "4px 4px 0px rgb(var(--c-on-panel))",
+        "hard-violet": "4px 4px 0px rgb(var(--c-violet))",
       },
       maxWidth: {
         maxw: "1180px",
@@ -52,9 +55,9 @@ const config: Config = {
       },
       backgroundImage: {
         "blueprint-light":
-          "radial-gradient(rgba(21,17,31,0.55) 1px, transparent 1.5px)",
+          "radial-gradient(rgb(var(--c-ink) / 0.55) 1px, transparent 1.5px)",
         "blueprint-dark":
-          "radial-gradient(rgba(250,248,255,0.07) 1px, transparent 1.5px)",
+          "radial-gradient(rgb(var(--c-on-panel) / 0.07) 1px, transparent 1.5px)",
       },
       keyframes: {
         marquee: {

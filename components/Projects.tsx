@@ -28,14 +28,14 @@ export default function Projects() {
         {/* Flagship Case Study: Ferry */}
         <article
           aria-label={`${FEATURED_PROJECT.title} — ${FEATURED_PROJECT.subtitle}`}
-          className="relative bg-ink text-paper rounded-[4px] p-6 xs:p-7 sm:p-10 mb-10 sm:mb-12 border-l-4 border-lime shadow-hard-violet texture-dark overflow-hidden reveal"
+          className="relative bg-panel text-on-panel rounded-[4px] p-6 xs:p-7 sm:p-10 mb-10 sm:mb-12 border-l-4 border-lime shadow-hard-violet texture-dark overflow-hidden reveal"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono font-semibold text-xs px-2 py-0.5 rounded-[2px] bg-lime text-ink">
+              <span className="font-mono font-semibold text-xs px-2 py-0.5 rounded-[2px] bg-lime text-on-accent">
                 {FEATURED_PROJECT.id}
               </span>
-              <span className="font-mono font-medium text-xs uppercase tracking-[0.08em] text-paper/70">
+              <span className="font-mono font-medium text-xs uppercase tracking-[0.08em] text-on-panel/70">
                 {FEATURED_PROJECT.eyebrow}
               </span>
             </div>
@@ -48,14 +48,14 @@ export default function Projects() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 flex flex-col gap-4 min-w-0">
               <div>
-                <h3 className="font-display font-bold text-4xl sm:text-5xl tracking-display leading-none text-paper mb-2">
+                <h3 className="font-display font-bold text-4xl sm:text-5xl tracking-display leading-none text-on-panel mb-2">
                   {FEATURED_PROJECT.title}
                 </h3>
                 <p className="font-mono font-medium text-xs sm:text-sm uppercase tracking-[0.06em] text-coral">
                   {FEATURED_PROJECT.subtitle}
                 </p>
               </div>
-              <p className="font-sans text-sm sm:text-base leading-relaxed text-paper/80 break-words">
+              <p className="font-sans text-sm sm:text-base leading-relaxed text-on-panel/80 break-words">
                 {FEATURED_PROJECT.desc}
               </p>
 
@@ -65,7 +65,7 @@ export default function Projects() {
                     <span className="font-mono font-semibold text-[11px] text-lime pt-1 shrink-0 select-none">
                       0{idx + 1}
                     </span>
-                    <span className="font-sans text-xs sm:text-sm leading-relaxed text-paper/85 min-w-0 break-words">
+                    <span className="font-sans text-xs sm:text-sm leading-relaxed text-on-panel/85 min-w-0 break-words">
                       {item}
                     </span>
                   </li>
@@ -78,27 +78,27 @@ export default function Projects() {
                 {FEATURED_PROJECT.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="border border-paper/15 bg-paper/[0.04] rounded-[3px] p-4 flex flex-col gap-1"
+                    className="border border-on-panel/15 bg-on-panel/[0.04] rounded-[3px] p-4 flex flex-col gap-1"
                   >
                     <span className="font-display font-bold text-2xl sm:text-3xl tracking-display leading-none text-lime">
                       {metric.value}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-paper/65">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-on-panel/65">
                       {metric.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-paper/10">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-paper/45 block mb-2.5">
+              <div className="pt-4 border-t border-on-panel/10">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-on-panel/60 block mb-2.5">
                   Architecture &amp; Stack
                 </span>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {FEATURED_PROJECT.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono font-medium text-[11px] uppercase tracking-[0.05em] text-paper/85 border border-paper/20 rounded-[3px] px-2.5 py-1 bg-paper/[0.06] whitespace-nowrap"
+                      className="font-mono font-medium text-[11px] uppercase tracking-[0.05em] text-on-panel/85 border border-on-panel/20 rounded-[3px] px-2.5 py-1 bg-on-panel/[0.06] whitespace-nowrap"
                     >
                       {tag}
                     </span>

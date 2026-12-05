@@ -2,17 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+[data-theme="violet"] {
+  color-scheme: light;
+  --c-ink: 21 17 31;
+  --c-paper: 250 248 255;
+  --c-paper-dim: 240 236 250;
+  --c-violet: 91 46 255;
+  --c-coral: 255 90 60;
+  --c-lime: 198 255 77;
+  --c-sun: 255 201 60;
+  --c-accent-violet: 183 156 255;
+  --c-accent-green: 63 163 122;
+  --c-accent-amber: 199 154 0;
+  --c-panel: 21 17 31;
+  --c-on-panel: 250 248 255;
+  --c-on-accent: 21 17 31;
+  --dot-a: 0.28;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --c-ink: 237 234 247;
+  --c-paper: 14 12 22;
+  --c-paper-dim: 24 21 40;
+  --c-violet: 143 115 255;
+  --c-coral: 255 122 92;
+  --c-lime: 198 255 77;
+  --c-sun: 255 201 60;
+  --c-accent-violet: 183 156 255;
+  --c-accent-green: 82 201 150;
+  --c-accent-amber: 230 184 40;
+  --c-panel: 28 24 48;
+  --c-on-panel: 244 242 255;
+  --c-on-accent: 21 17 31;
+  --dot-a: 0.13;
+}
+
+[data-theme="terminal"] {
+  color-scheme: dark;
+  --c-ink: 215 245 221;
+  --c-paper: 8 13 9;
+  --c-paper-dim: 15 24 17;
+  --c-violet: 61 220 132;
+  --c-coral: 255 176 0;
+  --c-lime: 124 255 107;
+  --c-sun: 255 214 80;
+  --c-accent-violet: 150 220 180;
+  --c-accent-green: 61 220 132;
+  --c-accent-amber: 255 176 0;
+  --c-panel: 14 26 17;
+  --c-on-panel: 215 245 221;
+  --c-on-accent: 8 13 9;
+  --dot-a: 0.14;
+}
+
+[data-theme="sunset"] {
+  color-scheme: light;
+  --c-ink: 43 26 20;
+  --c-paper: 255 248 240;
+  --c-paper-dim: 251 235 218;
+  --c-violet: 214 51 108;
+  --c-coral: 247 103 7;
+  --c-lime: 255 212 59;
+  --c-sun: 255 169 77;
+  --c-accent-violet: 224 120 160;
+  --c-accent-green: 47 158 107;
+  --c-accent-amber: 201 128 0;
+  --c-panel: 43 26 20;
+  --c-on-panel: 255 248 240;
+  --c-on-accent: 43 26 20;
+  --dot-a: 0.26;
+}
+
+[data-theme="ocean"] {
+  color-scheme: light;
+  --c-ink: 11 31 46;
+  --c-paper: 244 250 255;
+  --c-paper-dim: 228 241 250;
+  --c-violet: 10 108 255;
+  --c-coral: 255 107 107;
+  --c-lime: 46 230 197;
+  --c-sun: 255 209 102;
+  --c-accent-violet: 140 180 255;
+  --c-accent-green: 36 168 130;
+  --c-accent-amber: 199 154 0;
+  --c-panel: 11 31 46;
+  --c-on-panel: 244 250 255;
+  --c-on-accent: 11 31 46;
+  --dot-a: 0.26;
+}
+
 @layer base {
   ::selection {
-    background-color: #C6FF4D;
-    color: #15111F;
+    background-color: rgb(var(--c-lime));
+    color: rgb(var(--c-on-accent));
   }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
-    background-color: #FAF8FF;
-    color: #15111F;
+    background-color: rgb(var(--c-paper));
+    color: rgb(var(--c-ink));
     overflow-x: clip;
     width: 100%;
     max-width: 100%;
@@ -20,17 +111,18 @@
   }
 
   body {
-    background-color: #FAF8FF;
-    color: #15111F;
+    background-color: rgb(var(--c-paper));
+    color: rgb(var(--c-ink));
     min-height: 100vh;
     overflow-x: clip;
     width: 100%;
     max-width: 100%;
     position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   :focus-visible {
-    outline: 2px solid #5B2EFF;
+    outline: 2px solid rgb(var(--c-violet));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -45,8 +137,8 @@
   /* Blueprint dotted texture */
   .texture-light {
     background-image:
-      radial-gradient(rgba(21, 17, 31, 0.28) 1px, transparent 1.5px),
-      linear-gradient(#FAF8FF, #FAF8FF);
+      radial-gradient(rgb(var(--c-ink) / var(--dot-a)) 1px, transparent 1.5px),
+      linear-gradient(rgb(var(--c-paper)), rgb(var(--c-paper)));
     background-size: 22px 22px, auto;
     background-repeat: repeat, repeat;
     background-blend-mode: normal, normal;
@@ -54,8 +146,8 @@
 
   .texture-dark {
     background-image:
-      radial-gradient(rgba(250, 248, 255, 0.09) 1px, transparent 1.5px),
-      linear-gradient(#15111F, #15111F);
+      radial-gradient(rgb(var(--c-on-panel) / 0.09) 1px, transparent 1.5px),
+      linear-gradient(rgb(var(--c-panel)), rgb(var(--c-panel)));
     background-size: 24px 24px, auto;
   }
 
@@ -64,9 +156,9 @@
     height: 1.5px;
     background: linear-gradient(
       to right,
-      var(--rail-from, #15111F) 0%,
-      var(--rail-from, #15111F) var(--rail-to, 100%),
-      rgba(21, 17, 31, 0.16) var(--rail-to, 100%)
+      var(--rail-from, rgb(var(--c-ink))) 0%,
+      var(--rail-from, rgb(var(--c-ink))) var(--rail-to, 100%),
+      rgb(var(--c-ink) / 0.16) var(--rail-to, 100%)
     );
   }
 
