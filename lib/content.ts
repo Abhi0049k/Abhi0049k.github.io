@@ -350,6 +350,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
     label: "DevOps & Systems",
     colorType: "violet",
     items: [
+      "AWS (EC2)",
       "Docker",
       "GitHub Actions (CI/CD)",
       "Vercel",
