@@ -31,9 +31,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Mangalam Kumar — Technical Mentor · System Architect",
+  title: "Mangalam Kumar — Full-Stack Software Engineer · Senior Associate",
   description:
-    "Mangalam Kumar builds multi-agent pipelines and automation systems — from scheduling thousands of interviews to generating full websites with AI agents that hand off work to each other.",
+    "Full-Stack Software Engineer and Senior Associate at Kalvium. Architected Ferry to scale interview operations across ~7,500 candidates, and builds distributed web platforms and multi-agent AI pipelines.",
 };
 
 export default function RootLayout({

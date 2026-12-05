@@ -4,7 +4,10 @@ import { useEffect } from "react";
 
 export default function ScrollReveal() {
   useEffect(() => {
+    const elements = Array.from(document.querySelectorAll(".reveal"));
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      elements.forEach((el) => el.classList.add("revealed"));
       return;
     }
 
@@ -18,12 +21,18 @@ export default function ScrollReveal() {
     };
 
     const observer = new IntersectionObserver(observerCallback, {
-      threshold: 0.15,
-      rootMargin: "0px 0px -50px 0px",
+      threshold: 0.02,
+      rootMargin: "0px 0px -20px 0px",
     });
 
-    const elements = document.querySelectorAll(".reveal");
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add("revealed");
+      } else {
+        observer.observe(el);
+      }
+    });
 
     return () => {
       observer.disconnect();
