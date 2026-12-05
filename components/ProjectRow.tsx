@@ -19,18 +19,18 @@ export default function ProjectRow({ project, index }: ProjectRowProps) {
   return (
     <div
       aria-label={project.title}
-      className="group relative border-t border-ink/10 py-8 sm:py-10 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-[3px] hover:bg-paper-dim/65 transition-colors grid grid-cols-1 md:grid-cols-[76px_1fr_260px] gap-4 sm:gap-6 md:gap-8 items-start last:border-b reveal"
+      className="group relative border-t border-ink/10 py-8 sm:py-10 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-[3px] hover:bg-paper-dim/65 focus-within:bg-paper-dim/65 transition-colors grid grid-cols-1 md:grid-cols-[76px_1fr_260px] gap-4 sm:gap-6 md:gap-8 items-start last:border-b reveal"
     >
       <span className="hidden md:block absolute left-0 top-0 bottom-0 w-[3px] bg-ink/10 group-hover:bg-coral transition-colors" />
 
-      <span className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-display leading-none text-ink/20 group-hover:text-violet transition-colors select-none">
+      <span className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-display leading-none text-ink/20 group-hover:text-violet group-focus-within:text-violet transition-colors select-none">
         {num}
       </span>
 
       <div className="flex flex-col gap-2.5 min-w-0">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <span
-            className={`w-2 h-2 rounded-[2px] shrink-0 ${marker} group-hover:bg-coral transition-colors`}
+            className={`w-2 h-2 rounded-[2px] shrink-0 ${marker} group-hover:bg-coral group-focus-within:bg-coral transition-colors`}
           />
           <h3 className="font-display font-bold text-2xl sm:text-3xl tracking-display leading-tight text-ink break-words [overflow-wrap:anywhere]">
             {project.title}

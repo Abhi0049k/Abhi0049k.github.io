@@ -1,4 +1,5 @@
 import { CONTACT_CONTENT } from "@/lib/content";
+import CopyEmail from "./CopyEmail";
 
 export default function Contact() {
   return (
@@ -8,7 +9,7 @@ export default function Contact() {
     >
       <div className="w-full max-w-maxw mx-auto px-4 xs:px-[18px] sm:px-6 lg:px-8">
         <div className="bg-ink text-paper rounded-[4px] py-14 xs:py-16 sm:py-20 px-6 xs:px-8 sm:px-12 lg:px-16 text-center flex flex-col items-center justify-center max-w-full relative texture-dark overflow-hidden">
-          <span className="absolute top-4 left-5 font-mono font-medium text-[11px] uppercase tracking-[0.08em] text-paper/40">
+          <span className="absolute top-4 left-5 font-mono font-medium text-[11px] uppercase tracking-[0.08em] text-paper/60">
             ENDPOINT · contact
           </span>
           <span className="absolute top-4 right-5 w-2.5 h-2.5 rounded-[2px] bg-lime animate-pulse" />
@@ -43,9 +44,7 @@ export default function Contact() {
               GitHub ↗
             </a>
           </div>
-          <p className="mt-6 font-mono text-xs text-paper/50 tracking-[0.04em]">
-            {CONTACT_CONTENT.email}
-          </p>
+          <CopyEmail email={CONTACT_CONTENT.email} />
         </div>
       </div>
     </section>

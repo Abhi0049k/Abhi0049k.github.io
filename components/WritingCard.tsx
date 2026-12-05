@@ -37,7 +37,7 @@ export default function WritingCard({ post, index, colorType }: WritingCardProps
         <h3 className="font-display font-bold text-lg xs:text-xl tracking-display leading-snug text-ink group-hover:text-paper mb-3 transition-colors break-words [overflow-wrap:anywhere]">
           {post.title}
         </h3>
-        <span className="font-mono font-medium text-[11px] text-ink/50 group-hover:text-paper/60 uppercase tracking-[0.06em] block">
+        <span className="font-mono font-medium text-[11px] text-ink/65 group-hover:text-paper/70 uppercase tracking-[0.06em] block">
           {post.pubDate}
         </span>
       </div>

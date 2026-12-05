@@ -1,20 +1,24 @@
 import Link from "next/link";
 import Pipeline from "./Pipeline";
+import HeroSpotlight from "./HeroSpotlight";
 import { HERO_CONTENT } from "@/lib/content";
 
 export default function Hero() {
   return (
-    <section className="pt-10 sm:pt-14 lg:pt-20 pb-8 sm:pb-12 overflow-hidden texture-light">
-      <div className="w-full max-w-maxw mx-auto px-4 xs:px-[18px] sm:px-6 lg:px-8">
+    <section className="relative pt-10 sm:pt-14 lg:pt-20 pb-8 sm:pb-12 overflow-hidden texture-light">
+      <HeroSpotlight />
+      <div className="relative w-full max-w-maxw mx-auto px-4 xs:px-[18px] sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5 sm:mb-7">
-          <span className="w-2 h-2 rounded-full bg-lime inline-block" />
-          <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/70">
-            {HERO_CONTENT.eyebrow}
-          </span>
-          <span className="font-mono font-medium text-xs sm:text-[13px] text-ink/35 hidden xs:inline">
+          <div className="inline-flex items-start gap-3">
+            <span className="w-2 h-2 mt-[5px] shrink-0 rounded-full bg-lime inline-block animate-pulse" />
+            <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/70">
+              {HERO_CONTENT.eyebrow}
+            </span>
+          </div>
+          <span className="font-mono font-medium text-xs sm:text-[13px] text-ink/55 hidden xs:inline">
             {"//"}
           </span>
-          <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/35 hidden sm:inline">
+          <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/55 hidden sm:inline">
             node · 001
           </span>
         </div>
@@ -39,7 +43,7 @@ export default function Hero() {
             href={HERO_CONTENT.secondaryCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full xs:w-auto bg-transparent text-ink border border-ink/20 px-5 py-3 sm:px-7 sm:py-3.5 rounded-sm font-display font-bold text-[15px] sm:text-base hover:border-ink hover:bg-paper transition-all inline-flex items-center justify-center text-center min-h-[44px]"
+            className="w-full xs:w-auto bg-transparent text-ink border border-ink/20 px-5 py-3 sm:px-7 sm:py-3.5 rounded-sm font-display font-bold text-[15px] sm:text-base hover:border-ink hover:bg-paper hover:-translate-y-0.5 transition-all inline-flex items-center justify-center text-center min-h-[44px]"
           >
             {HERO_CONTENT.secondaryCta.label}
           </a>

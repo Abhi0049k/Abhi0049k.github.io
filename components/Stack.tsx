@@ -65,7 +65,7 @@ export default function Stack() {
                       {category.label}
                     </h3>
                   </div>
-                  <span className="font-mono text-[11px] text-ink/45">
+                  <span className="font-mono text-[11px] text-ink/60">
                     {String(category.items.length).padStart(2, "0")}
                   </span>
                 </div>

@@ -45,7 +45,7 @@ export default function MentorshipCard({ item }: MentorshipCardProps) {
           </p>
         </div>
 
-        <div className="font-mono font-medium text-[11px] sm:text-xs text-ink/50 group-hover:text-paper/65 flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-6 border-t border-ink/10 group-hover:border-paper/15 pt-4">
+        <div className="font-mono font-medium text-[11px] sm:text-xs text-ink/65 group-hover:text-paper/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-6 border-t border-ink/10 group-hover:border-paper/15 pt-4">
           <span className="flex items-center gap-1.5 whitespace-nowrap">
             <span className="text-ink/70 group-hover:text-paper/70">👍</span>
             <span>{item.reactions} reactions</span>

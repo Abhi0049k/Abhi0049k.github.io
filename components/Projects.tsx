@@ -1,4 +1,4 @@
-import ProjectRow from "./ProjectRow";
+import ProjectList from "./ProjectList";
 import { FEATURED_PROJECT, PROJECTS_DATA } from "@/lib/content";
 
 export default function Projects() {
@@ -109,11 +109,7 @@ export default function Projects() {
           </div>
         </article>
 
-        <div className="flex flex-col">
-          {PROJECTS_DATA.map((project, i) => (
-            <ProjectRow key={project.id} project={project} index={i + 2} />
-          ))}
-        </div>
+        <ProjectList projects={PROJECTS_DATA} />
       </div>
     </section>
   );

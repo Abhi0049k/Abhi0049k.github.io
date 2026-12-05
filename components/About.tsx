@@ -70,14 +70,18 @@ export default function About() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-8 relative ml-2 pl-6 border-l border-paper/15">
                 {EXPERIENCE_DATA.map((exp, idx) => (
                   <div
                     key={`${exp.org}-${exp.period}`}
-                    className={`${
-                      idx !== 0 ? "pt-6 border-t border-paper/10" : ""
-                    }`}
+                    className="relative"
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[31px] top-2 w-2.5 h-2.5 rounded-full border-2 border-ink ${
+                        idx === 0 ? "bg-lime" : "bg-paper/60"
+                      }`}
+                    />
                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                       <h3 className="font-display font-bold text-lg sm:text-xl tracking-display text-paper break-words">
                         {exp.role}

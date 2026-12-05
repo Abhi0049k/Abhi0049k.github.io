@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 const config: Config = {
   content: [
@@ -55,9 +56,18 @@ const config: Config = {
         "blueprint-dark":
           "radial-gradient(rgba(250,248,255,0.07) 1px, transparent 1.5px)",
       },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 45s linear infinite",
+      },
     },
   },
-  plugins: [],
+  plugins: [animate],
 };
 
 export default config;
