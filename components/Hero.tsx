@@ -8,19 +8,15 @@ export default function Hero() {
     <section className="relative pt-10 sm:pt-14 lg:pt-20 pb-8 sm:pb-12 overflow-hidden texture-light">
       <HeroSpotlight />
       <div className="relative w-full max-w-maxw mx-auto px-4 xs:px-[18px] sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5 sm:mb-7">
-          <div className="inline-flex items-start gap-3">
-            <span className="w-2 h-2 mt-[5px] shrink-0 rounded-full bg-lime inline-block animate-pulse" />
-            <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/70">
-              {HERO_CONTENT.eyebrow}
+        <div className="inline-flex items-start gap-3 mb-5 sm:mb-7">
+          <span className="w-2 h-2 mt-[5px] shrink-0 rounded-full bg-lime inline-block animate-pulse" />
+          <p className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/70 leading-relaxed">
+            <span>{HERO_CONTENT.eyebrow}</span>
+            <span className="inline-flex items-center gap-2 ml-2.5 text-ink/55 whitespace-nowrap">
+              <span aria-hidden="true">{"//"}</span>
+              <span>node · 001</span>
             </span>
-          </div>
-          <span className="font-mono font-medium text-xs sm:text-[13px] text-ink/55 hidden xs:inline">
-            {"//"}
-          </span>
-          <span className="font-mono font-medium text-xs sm:text-[13px] uppercase tracking-[0.06em] text-ink/55 hidden sm:inline">
-            node · 001
-          </span>
+          </p>
         </div>
 
         <h1 className="font-display font-bold text-[clamp(2.5rem,9vw,6rem)] tracking-display leading-[0.98] text-ink max-w-[1080px] mb-5 sm:mb-7 break-words [overflow-wrap:anywhere]">
